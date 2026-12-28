@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+  --income: #059669;
+  --expense: #dc2626;
+  --warning: #d97706;
+  --booked: #2563eb;
+  --accent-fahrin: #4f46e5;
+  --accent-karmel: #0d9488;
+  --accent-personal: #7c3aed;
+}
+
+.dark {
+  --bg-canvas: #09090b;
+  --bg-surface: #18181b;
+  --bg-elevated: #27272a;
+  --border-subtle: #27272a;
+  --text-primary: #fafafa;
+  --text-muted: #a1a1aa;
+  --income: #34d399;
+  --expense: #f87171;
+  --warning: #fbbf24;
+  --booked: #60a5fa;
+  --accent-fahrin: #818cf8;
+  --accent-karmel: #2dd4bf;
+  --accent-personal: #a78bfa;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-border: var(--border-subtle);
+  --color-foreground: var(--text-primary);
+  --color-muted-foreground: var(--text-muted);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-warning: var(--warning);
+  --color-booked: var(--booked);
+  --color-fahrin: var(--accent-fahrin);
+  --color-karmel: var(--accent-karmel);
+  --color-personal: var(--accent-personal);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Smooth numeric alignment for Rupiah & dates */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars on horizontal filter chips while preserving scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dark/light date input color scheme */
+.dark input[type="date"] {
+  color-scheme: dark;
+}
+input[type="date"] {
+  color-scheme: light;
+}

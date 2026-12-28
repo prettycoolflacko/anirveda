@@ -1,0 +1,12 @@
+node_modules
+.next
+data
+dist-scripts
+.env
+.env.local
+.git
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.md

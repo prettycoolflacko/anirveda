@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798435766923,
+      "tag": "0000_melted_the_renegades",
+      "breakpoints": true
+    }
+  ]
+}
