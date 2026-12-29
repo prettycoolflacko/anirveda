@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/app-shell";
-import { KosView } from "@/components/kos-view";
+import { RetroWindow } from "@/components/retro-window";
+import { RoomsPanel } from "@/components/rooms-panel";
 import { getTodayWIB } from "@/lib/format";
 import {
   getFinanceDataset,
@@ -51,14 +52,22 @@ export default async function KosPage({ searchParams }: KosPageProps) {
 
   return (
     <AppShell>
-      <KosView
-        rooms={rooms}
-        history={history}
-        utilityRules={utilityRules}
-        collectedByProperty={collectedByProperty}
-        initialProperty={initialProperty}
-        todayWIB={todayWIB}
-      />
+      <RetroWindow id="rooms" title="rooms.exe">
+        <div className="space-y-5">
+          <h1 className="px-heading text-[14px] md:text-base">
+            kos rooms &amp; tenants
+          </h1>
+          <RoomsPanel
+            rooms={rooms}
+            history={history}
+            initialProperty={initialProperty}
+            todayWIB={todayWIB}
+            syncUrl
+            collectedByProperty={collectedByProperty}
+            utilityRules={utilityRules}
+          />
+        </div>
+      </RetroWindow>
     </AppShell>
   );
 }

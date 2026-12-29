@@ -1,26 +1,27 @@
-import { Building2 } from "lucide-react";
 import { LoginForm } from "@/components/login-form";
 
 export const dynamic = "force-dynamic";
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-dvh items-center justify-center px-4 py-10">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-surface p-6 shadow-2xl">
-        <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-income">
-            <Building2 className="h-6 w-6" />
-          </div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">
-            Kos Tracker
-          </h1>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Owner access · Fahrin &amp; Karmel
-          </p>
-        </div>
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 px-4 py-10">
+      <p className="logo-kosweb text-[34px]">KOSWEB</p>
 
-        <LoginForm />
-      </div>
+      <section className="rw w-full max-w-sm" aria-label="login.exe">
+        <div className="rw-title">
+          <span>login.exe</span>
+          <span className="rw-x mr-1" aria-hidden="true">
+            X
+          </span>
+        </div>
+        <div className="rw-body">
+          <h1 className="px-heading mb-1 text-[13px]">owner access</h1>
+          <p className="mb-5 text-center text-sm text-muted-foreground">
+            Kos Putra Fahrin &amp; Kos Karmel
+          </p>
+          <LoginForm />
+        </div>
+      </section>
     </main>
   );
 }

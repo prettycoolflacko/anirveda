@@ -6,7 +6,11 @@ import { formatIDR } from "@/lib/format";
 import type { BudgetBurnItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const FIXED_PERSONAL_NAMES = new Set(["Uang Saku", "Gym"]);
+function anchorIdFor(name: string): string | undefined {
+  if (name === "Uang Saku") return "bill-uangsaku";
+  if (name === "Gym") return "bill-gym";
+  return undefined;
+}
 
 export function BudgetProgressSection({
   items,
@@ -17,29 +21,25 @@ export function BudgetProgressSection({
 
   if (items.length === 0) return null;
 
-  const variableItems = items.filter(
-    (item) => !FIXED_PERSONAL_NAMES.has(item.categoryName)
-  );
-  const fixedItems = items.filter((item) =>
-    FIXED_PERSONAL_NAMES.has(item.categoryName)
-  );
+  const fixedNames = new Set(["Uang Saku", "Gym"]);
+  const variableItems = items.filter((item) => !fixedNames.has(item.categoryName));
+  const fixedItems = items.filter((item) => fixedNames.has(item.categoryName));
 
   return (
-    <section className="space-y-3">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Personal Budgets
-      </h2>
+    <section className="space-y-3" aria-label="Personal budgets">
+      <h3 className="font-display text-[11px] leading-relaxed text-paper">
+        personal budgets
+      </h3>
 
-      {/* Daily variable caps (Bensin, GoFood, etc.) */}
       <div className="space-y-2.5">
         {variableItems.map((item) => {
-          const barWidth = Math.min(100, Math.max(0, item.percent));
-          const barColor =
+          const width = Math.min(100, Math.max(0, item.percent));
+          const tone =
             item.status === "over"
-              ? "bg-red-500"
+              ? "text-pink"
               : item.status === "warning"
-                ? "bg-amber-400"
-                : "bg-violet-400";
+                ? "text-sun"
+                : "text-cyan";
 
           return (
             <button
@@ -48,41 +48,31 @@ export function BudgetProgressSection({
               onClick={() =>
                 openQuickAdd({ type: "expense", categoryId: item.categoryId })
               }
-              className="w-full rounded-2xl border border-border bg-surface p-4 text-left transition-transform hover:border-zinc-700 active:scale-[0.99]"
+              className="block min-h-11 w-full border-2 border-border bg-surface p-3 text-left hover:border-cyan"
+              aria-label={`${item.categoryName}: ${formatIDR(item.spent)} of ${formatIDR(item.budget)}. Tap to log.`}
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/15 text-personal">
-                    <CategoryIcon name={item.icon} className="h-3.5 w-3.5" />
-                  </div>
-                  <span className="text-sm font-semibold text-foreground">
-                    {item.categoryName}
-                  </span>
-                </div>
-                <span className="text-xs font-medium text-muted-foreground tabular-nums">
-                  <span className="font-semibold text-foreground">
+                <span className="flex items-center gap-2 text-sm font-bold">
+                  <CategoryIcon name={item.icon} className={cn("h-4 w-4", tone)} />
+                  {item.categoryName}
+                </span>
+                <span className="text-xs text-muted-foreground tabular-nums">
+                  <span className={cn("font-bold", tone)}>
                     {formatIDR(item.spent)}
                   </span>{" "}
                   / {formatIDR(item.budget)}
                 </span>
               </div>
 
-              <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-elevated">
-                <div
-                  className={cn("h-full rounded-full transition-all", barColor)}
-                  style={{ width: `${barWidth}%` }}
-                />
+              <div className={cn("px-bar mt-2.5", tone)}>
+                <div className="px-bar-fill" style={{ width: `${width}%` }} />
               </div>
 
               <div className="mt-2 flex items-center justify-between text-xs tabular-nums">
                 <span
                   className={cn(
-                    "font-medium",
-                    item.remaining < 0
-                      ? "text-expense"
-                      : item.status === "warning"
-                        ? "text-warning"
-                        : "text-muted-foreground"
+                    "font-bold",
+                    item.remaining < 0 ? "text-pink" : "text-paper"
                   )}
                 >
                   {item.remaining < 0
@@ -102,7 +92,6 @@ export function BudgetProgressSection({
         })}
       </div>
 
-      {/* Fixed recurring personal allocations (Uang Saku, Gym) */}
       {fixedItems.length > 0 ? (
         <div className="grid grid-cols-2 gap-2.5">
           {fixedItems.map((item) => {
@@ -110,14 +99,15 @@ export function BudgetProgressSection({
             return (
               <button
                 key={item.categoryId}
+                id={anchorIdFor(item.categoryName)}
                 type="button"
                 onClick={() =>
                   openQuickAdd({ type: "expense", categoryId: item.categoryId })
                 }
-                className="rounded-xl border border-border bg-surface p-3 text-left transition-transform hover:border-zinc-700 active:scale-[0.98]"
+                className="min-h-11 scroll-mt-6 border-2 border-border bg-surface p-3 text-left hover:border-cyan"
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+                  <span className="flex items-center gap-1.5 text-sm font-bold">
                     <CategoryIcon
                       name={item.icon}
                       className="h-3.5 w-3.5 text-personal"
@@ -126,13 +116,11 @@ export function BudgetProgressSection({
                   </span>
                   <span
                     className={cn(
-                      "rounded-full px-1.5 py-0.5 text-[10px] font-semibold",
-                      isPaid
-                        ? "bg-emerald-500/15 text-income"
-                        : "bg-elevated text-muted-foreground"
+                      "px-tag",
+                      isPaid ? "text-mint" : "text-muted-foreground"
                     )}
                   >
-                    {isPaid ? "Logged" : `${item.percent}%`}
+                    {isPaid ? "LOGGED" : `${item.percent}%`}
                   </span>
                 </div>
                 <p className="mt-1.5 text-xs text-muted-foreground tabular-nums">

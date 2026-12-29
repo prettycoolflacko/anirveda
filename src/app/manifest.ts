@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kos & Personal Cash Flow Tracker",
-    short_name: "Kos Tracker",
+    name: "KOSWEB — Kos & Cash Flow",
+    short_name: "KOSWEB",
     description:
       "Track Kos Putra Fahrin, Kos Karmel, and personal daily expenses.",
     start_url: "/",
     display: "standalone",
-    background_color: "#09090b",
-    theme_color: "#09090b",
+    background_color: "#3b2a6b",
+    theme_color: "#3b2a6b",
     orientation: "portrait",
     icons: [
       {

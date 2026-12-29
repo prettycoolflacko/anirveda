@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   Database,
   Download,
   Loader2,
   LogOut,
-  Moon,
   Save,
-  Sun,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -46,7 +44,6 @@ export function SettingsView({
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [confirmClearAll, setConfirmClearAll] = useState(false);
 
   function handleClearAll() {
@@ -62,69 +59,20 @@ export function SettingsView({
     });
   }
 
-  useEffect(() => {
-    const isDark = document.documentElement.classList.contains("dark");
-    setTheme(isDark ? "dark" : "light");
-  }, []);
-
-  function toggleTheme(next: "dark" | "light") {
-    setTheme(next);
-    if (next === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-    try {
-      localStorage.setItem("kos-theme", next);
-    } catch {
-      // Ignore storage errors
-    }
-  }
-
   return (
-    <div className="space-y-6 pt-4 md:pt-0">
+    <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight text-foreground">
-            Settings
+          <h1 className="px-heading !text-left text-[14px] md:text-base">
+            settings
           </h1>
-          <p className="text-xs text-muted-foreground">{ownerEmail}</p>
-        </div>
-
-        {/* Theme Switcher */}
-        <div className="flex h-10 items-center rounded-xl bg-elevated p-1">
-          <button
-            type="button"
-            onClick={() => toggleTheme("dark")}
-            aria-label="Dark mode"
-            className={cn(
-              "flex h-8 w-9 items-center justify-center rounded-lg transition-colors",
-              theme === "dark"
-                ? "bg-surface text-foreground shadow-sm"
-                : "text-muted-foreground"
-            )}
-          >
-            <Moon className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleTheme("light")}
-            aria-label="Light mode"
-            className={cn(
-              "flex h-8 w-9 items-center justify-center rounded-lg transition-colors",
-              theme === "light"
-                ? "bg-surface text-foreground shadow-sm"
-                : "text-muted-foreground"
-            )}
-          >
-            <Sun className="h-4 w-4" />
-          </button>
+          <p className="mt-1 text-xs text-muted-foreground">{ownerEmail}</p>
         </div>
       </div>
 
       {/* Data & Backup */}
-      <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <section className="space-y-3 border-t-2 border-dashed border-border pt-5">
+        <h2 className="font-display text-[11px] leading-relaxed text-paper">
           Data &amp; Backup
         </h2>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -189,8 +137,8 @@ export function SettingsView({
       </section>
 
       {/* Personal Monthly Budgets */}
-      <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <section className="space-y-3 border-t-2 border-dashed border-border pt-5">
+        <h2 className="font-display text-[11px] leading-relaxed text-paper">
           Personal Monthly Budgets
         </h2>
         <div className="space-y-2.5">
@@ -205,8 +153,8 @@ export function SettingsView({
       </section>
 
       {/* Recurring Bills */}
-      <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <section className="space-y-3 border-t-2 border-dashed border-border pt-5">
+        <h2 className="font-display text-[11px] leading-relaxed text-paper">
           Recurring Bills (Listrik / Wi-Fi / Fixed)
         </h2>
         <div className="space-y-3">
@@ -221,8 +169,8 @@ export function SettingsView({
       </section>
 
       {/* Room Rates */}
-      <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <section className="space-y-3 border-t-2 border-dashed border-border pt-5">
+        <h2 className="font-display text-[11px] leading-relaxed text-paper">
           Room Rates
         </h2>
         <div className="space-y-2.5">

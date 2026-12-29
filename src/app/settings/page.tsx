@@ -1,4 +1,5 @@
 import { AppShell } from "@/components/app-shell";
+import { RetroWindow } from "@/components/retro-window";
 import { SettingsView } from "@/components/settings-view";
 import { getSession } from "@/lib/auth";
 import {
@@ -25,12 +26,14 @@ export default async function SettingsPage() {
 
   return (
     <AppShell>
-      <SettingsView
-        personalCategories={personalCategories}
-        recurringRules={recurringRules}
-        rooms={rooms}
-        ownerEmail={session?.email ?? ""}
-      />
+      <RetroWindow id="settings" title="settings.exe">
+        <SettingsView
+          personalCategories={personalCategories}
+          recurringRules={recurringRules}
+          rooms={rooms}
+          ownerEmail={session?.email ?? ""}
+        />
+      </RetroWindow>
     </AppShell>
   );
 }

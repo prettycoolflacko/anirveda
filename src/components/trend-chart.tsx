@@ -30,19 +30,19 @@ function CustomChartTooltip({
 }) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="rounded-xl border border-border bg-zinc-900/95 p-3 text-xs shadow-xl backdrop-blur">
-      <p className="mb-1.5 font-semibold text-zinc-100">{label}</p>
+    <div className="border-2 border-pink bg-ink p-3 text-xs shadow-[3px_3px_0_var(--plum)]">
+      <p className="mb-1.5 font-label text-sm font-bold text-paper">{label}</p>
       <div className="space-y-1">
         {payload.map((entry, idx) => (
           <div key={idx} className="flex items-center justify-between gap-4">
-            <span className="flex items-center gap-1.5 text-zinc-300">
+            <span className="flex items-center gap-1.5 text-muted-foreground">
               <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: entry.color ?? "#888" }}
+                className="h-2 w-2"
+                style={{ backgroundColor: entry.color ?? "var(--paper)" }}
               />
               {entry.name}
             </span>
-            <span className="font-semibold text-zinc-50 tabular-nums">
+            <span className="font-bold text-paper tabular-nums">
               {formatIDR(Number(entry.value ?? 0))}
             </span>
           </div>
@@ -52,7 +52,7 @@ function CustomChartTooltip({
   );
 }
 
-export function TrendChartCard({
+export function TrendChartContent({
   data,
   viewMode,
 }: {
@@ -60,83 +60,79 @@ export function TrendChartCard({
   viewMode: DashboardViewMode;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-surface p-4">
-      <div className="mb-3">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          {viewMode === "normalized"
-            ? "6-Month Normalized P&L"
-            : "6-Month Cash Flow"}
-        </h2>
-        <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-indigo-400" />
-            Fahrin Net
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-teal-400" />
-            Karmel Net
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-violet-400" />
-            Personal
-          </span>
-        </div>
+    <div>
+      <h3 className="font-display text-[11px] leading-relaxed text-paper">
+        {viewMode === "normalized"
+          ? "6-month normalized p&l"
+          : "6-month cash flow"}
+      </h3>
+      <div className="mt-2 mb-3 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 bg-cyan" />
+          Fahrin net
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 bg-pink" />
+          Karmel net
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 bg-sun" />
+          Personal spend
+        </span>
       </div>
 
-      <div className="h-[200px] w-full">
+      <div className="h-[220px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
             data={[...data]}
-            margin={{ top: 8, right: 6, left: -12, bottom: 0 }}
+            margin={{ top: 8, right: 6, left: -8, bottom: 0 }}
           >
             <CartesianGrid
-              strokeDasharray="3 3"
-              stroke="rgba(161,161,170,0.12)"
+              strokeDasharray="2 4"
+              stroke="var(--line)"
               vertical={false}
             />
             <XAxis
               dataKey="monthLabel"
-              tick={{ fill: "#a1a1aa", fontSize: 11 }}
-              axisLine={false}
+              tick={{ fill: "var(--dim)", fontSize: 12 }}
+              axisLine={{ stroke: "var(--line)" }}
               tickLine={false}
             />
             <YAxis
               tickFormatter={(value: number) => formatCompactIDR(value)}
-              tick={{ fill: "#a1a1aa", fontSize: 11 }}
+              tick={{ fill: "var(--dim)", fontSize: 12 }}
               axisLine={false}
               tickLine={false}
-              width={56}
+              width={58}
             />
             <Tooltip
-              cursor={{ fill: "rgba(255,255,255,0.04)" }}
+              cursor={{ fill: "var(--panel-raised)" }}
               content={<CustomChartTooltip />}
             />
             <Bar
               dataKey="fahrinNet"
-              name="Fahrin Net"
-              fill="#818cf8"
-              radius={[4, 4, 0, 0]}
+              name="Fahrin net"
+              fill="var(--cyan)"
               maxBarSize={18}
             />
             <Bar
               dataKey="karmelNet"
-              name="Karmel Net"
-              fill="#2dd4bf"
-              radius={[4, 4, 0, 0]}
+              name="Karmel net"
+              fill="var(--pink)"
               maxBarSize={18}
             />
             <Line
-              type="monotone"
+              type="linear"
               dataKey="personalSpend"
-              name="Personal"
-              stroke="#a78bfa"
-              strokeWidth={2}
-              dot={{ r: 3, fill: "#a78bfa", strokeWidth: 0 }}
+              name="Personal spend"
+              stroke="var(--sun)"
+              strokeWidth={3}
+              dot={{ r: 3, fill: "var(--sun)", strokeWidth: 0 }}
               activeDot={{ r: 5 }}
             />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-    </section>
+    </div>
   );
 }

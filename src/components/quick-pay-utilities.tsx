@@ -21,33 +21,26 @@ interface QuickPayUtilitiesProps {
   propertyFilter?: PropertySlug;
   compact?: boolean;
   todayWIB?: string;
+  /** When set, buttons get no page-level anchor ids (used on /kos). */
+  idPrefix?: string;
 }
 
 function getShortLabel(rule: RecurringRuleWithMeta, compact: boolean): string {
-  const isWifi = rule.categoryName === "Wi-Fi";
-  const prefix = isWifi ? "Wi-Fi" : "Listrik";
+  const prefix = rule.categoryName === "Wi-Fi" ? "Wi-Fi" : "Listrik";
   if (compact) return `Pay ${prefix}`;
   const propLabel = rule.propertySlug === "fahrin" ? "Fahrin" : "Karmel";
   return `${prefix} ${propLabel}`;
 }
 
-function getDueSubtext(nextDueDate: string, todayWIB: string): {
-  text: string;
-  tone: "muted" | "warning" | "overdue";
-} {
+function getDueSubtext(
+  nextDueDate: string,
+  todayWIB: string
+): { text: string; tone: "muted" | "warning" | "overdue" } {
   const days = diffDays(todayWIB, nextDueDate);
-  if (days < 0) {
-    return { text: `Overdue ${Math.abs(days)}d`, tone: "overdue" };
-  }
-  if (days === 0) {
-    return { text: "Due today", tone: "warning" };
-  }
-  if (days === 1) {
-    return { text: "Due tomorrow", tone: "warning" };
-  }
-  if (days <= 2) {
-    return { text: `Due in ${days}d`, tone: "warning" };
-  }
+  if (days < 0) return { text: `Overdue ${Math.abs(days)}d`, tone: "overdue" };
+  if (days === 0) return { text: "Due today", tone: "warning" };
+  if (days === 1) return { text: "Due tomorrow", tone: "warning" };
+  if (days <= 2) return { text: `Due in ${days}d`, tone: "warning" };
   return { text: `Next ${formatDayMonthID(nextDueDate)}`, tone: "muted" };
 }
 
@@ -56,6 +49,7 @@ export function QuickPayUtilities({
   propertyFilter,
   compact = false,
   todayWIB,
+  idPrefix,
 }: QuickPayUtilitiesProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -74,8 +68,7 @@ export function QuickPayUtilities({
       const catRank = (name: string) => (name === "Wi-Fi" ? 0 : 1);
       const diffCat = catRank(a.categoryName) - catRank(b.categoryName);
       if (diffCat !== 0) return diffCat;
-      const propRank = (slug: PropertySlug | null) =>
-        slug === "fahrin" ? 0 : 1;
+      const propRank = (slug: PropertySlug | null) => (slug === "fahrin" ? 0 : 1);
       return propRank(a.propertySlug) - propRank(b.propertySlug);
     });
   }, [rules, propertyFilter]);
@@ -110,17 +103,14 @@ export function QuickPayUtilities({
     });
   }
 
+  const seenCategories = new Set<string>();
+
   return (
-    <section className={cn("space-y-2.5", compact && "space-y-2")}>
+    <section className="space-y-2.5" aria-label="Quick pay bills">
       {!compact ? (
-        <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Quick Pay Bills
-          </h2>
-          <span className="text-[11px] text-muted-foreground">
-            1-tap exact price
-          </span>
-        </div>
+        <h3 className="font-display text-[11px] leading-relaxed text-paper">
+          fixed bills, 1-tap pay
+        </h3>
       ) : null}
 
       <div className="grid grid-cols-2 gap-2.5">
@@ -130,58 +120,63 @@ export function QuickPayUtilities({
           const isPayingThis = isPending && payingRuleId === rule.id;
           const due = getDueSubtext(rule.nextDueDate, today);
 
+          let anchorId: string | undefined;
+          if (!idPrefix && !seenCategories.has(rule.categoryName)) {
+            anchorId = isWifi ? "bill-wifi" : "bill-listrik";
+          }
+          seenCategories.add(rule.categoryName);
+
           return (
             <button
               key={rule.id}
+              id={anchorId}
               type="button"
               disabled={isPending}
               onClick={() => handleQuickPay(rule)}
               className={cn(
-                "flex min-h-[64px] w-full items-center gap-2.5 rounded-2xl border border-border bg-surface p-3 text-left transition-all active:scale-[0.98] disabled:opacity-60",
-                isFahrin
-                  ? "hover:border-indigo-400/60"
-                  : "hover:border-teal-400/60"
+                "flex min-h-14 w-full scroll-mt-6 items-center gap-2 border-2 bg-surface p-2.5 text-left active:translate-x-0.5 active:translate-y-0.5 disabled:opacity-60 sm:gap-2.5 sm:p-3",
+                isFahrin ? "border-cyan" : "border-blush"
               )}
             >
-              <div
+              <span
                 className={cn(
-                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
+                  "flex h-7 w-7 shrink-0 items-center justify-center border-2 sm:h-9 sm:w-9",
                   isWifi
                     ? isFahrin
-                      ? "bg-indigo-500/15 text-fahrin"
-                      : "bg-teal-500/15 text-karmel"
-                    : "bg-amber-500/15 text-warning"
+                      ? "border-cyan text-cyan"
+                      : "border-blush text-karmel"
+                    : "border-sun text-sun"
                 )}
               >
                 {isPayingThis ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin sm:h-4 sm:w-4" />
                 ) : isWifi ? (
-                  <Wifi className="h-4 w-4" aria-hidden="true" />
+                  <Wifi className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 ) : (
-                  <Zap className="h-4 w-4" aria-hidden="true" />
+                  <Zap className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 )}
-              </div>
+              </span>
 
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-foreground">
+              <span className="min-w-0 flex-1">
+                <span className="block text-[11px] leading-tight font-bold sm:text-[13px]">
                   {getShortLabel(rule, compact)}
-                </p>
-                <p className="mt-0.5 text-xs font-bold text-foreground tabular-nums">
+                </span>
+                <span className="mt-0.5 block text-xs font-bold text-income tabular-nums sm:text-sm">
                   {formatIDR(rule.amount)}
-                </p>
-                <p
+                </span>
+                <span
                   className={cn(
-                    "truncate text-[10px] tabular-nums",
+                    "block truncate text-[10px] tabular-nums sm:text-[11px]",
                     due.tone === "overdue"
-                      ? "font-medium text-expense"
+                      ? "font-bold text-pink"
                       : due.tone === "warning"
-                        ? "font-medium text-warning"
+                        ? "font-bold text-sun"
                         : "text-muted-foreground"
                   )}
                 >
                   {due.text}
-                </p>
-              </div>
+                </span>
+              </span>
             </button>
           );
         })}

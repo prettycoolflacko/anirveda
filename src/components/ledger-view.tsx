@@ -22,7 +22,7 @@ import { ResponsiveSheet } from "@/components/responsive-sheet";
 import {
   formatIDR,
   formatMonthLabel,
-  formatRelativeDateHeader,
+  formatShortDateID,
   formatSignedIDR,
   formatThousandInput,
   parseThousandInput,
@@ -236,7 +236,7 @@ export function LedgerView({
   ];
 
   return (
-    <div className="space-y-4 pt-4 md:pt-0">
+    <div className="space-y-4">
       {/* Header Row */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center rounded-xl border border-border bg-surface">
@@ -293,16 +293,16 @@ export function LedgerView({
               type="button"
               onClick={() => setScopeFilter(chip.value)}
               className={cn(
-                "min-h-[40px] shrink-0 rounded-full border px-3.5 text-xs font-semibold transition-colors",
+                "min-h-11 shrink-0 border-2 px-3.5 text-xs font-bold transition-colors",
                 active
                   ? chip.value === "fahrin"
-                    ? "border-indigo-400 bg-indigo-500/15 text-fahrin"
+                    ? "border-cyan bg-cyan text-ink"
                     : chip.value === "karmel"
-                      ? "border-teal-400 bg-teal-500/15 text-karmel"
+                      ? "border-blush bg-blush text-ink"
                       : chip.value === "personal"
-                        ? "border-violet-400 bg-violet-500/15 text-personal"
-                        : "border-emerald-400 bg-emerald-500/15 text-income"
-                  : "border-border bg-surface text-muted-foreground hover:text-foreground"
+                        ? "border-personal bg-personal text-ink"
+                        : "border-mint bg-mint text-ink"
+                  : "border-border bg-surface text-muted-foreground hover:text-paper"
               )}
             >
               {chip.label}
@@ -388,8 +388,8 @@ export function LedgerView({
         <div className="space-y-4">
           {groupedByDate.map(([dateStr, items]) => (
             <section key={dateStr} className="space-y-1.5">
-              <h2 className="px-1 text-xs font-semibold text-muted-foreground tabular-nums">
-                {formatRelativeDateHeader(dateStr, todayWIB)}
+              <h2 className="px-1 font-label text-sm font-bold text-pink tabular-nums">
+                Logged on {formatShortDateID(dateStr)}
               </h2>
               <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
                 {items.map((trx) => {

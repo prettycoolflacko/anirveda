@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
 import { Drawer } from "vaul";
 import { cn } from "@/lib/utils";
 
@@ -10,8 +9,19 @@ interface ResponsiveSheetProps {
   onOpenChange: (open: boolean) => void;
   title: string;
   description?: string;
+  /** Window title-bar file name, e.g. "quick_add.exe". Derived from title when omitted. */
+  fileName?: string;
   children: React.ReactNode;
   className?: string;
+}
+
+function toFileName(title: string): string {
+  const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 22);
+  return `${slug || "window"}.exe`;
 }
 
 function useIsDesktop(): boolean {
@@ -28,15 +38,41 @@ function useIsDesktop(): boolean {
   return isDesktop;
 }
 
+function TitleBar({
+  fileName,
+  onClose,
+}: {
+  fileName: string;
+  onClose: () => void;
+}) {
+  return (
+    <div className="rw-title">
+      <span className="truncate">{fileName}</span>
+      <button
+        type="button"
+        className="rw-x-hit"
+        onClick={onClose}
+        aria-label="Close window"
+      >
+        <span className="rw-x" aria-hidden="true">
+          X
+        </span>
+      </button>
+    </div>
+  );
+}
+
 export function ResponsiveSheet({
   open,
   onOpenChange,
   title,
   description,
+  fileName,
   children,
   className,
 }: ResponsiveSheetProps) {
   const isDesktop = useIsDesktop();
+  const resolvedFileName = fileName ?? toFileName(title);
 
   useEffect(() => {
     if (!open || !isDesktop) return;
@@ -58,35 +94,33 @@ export function ResponsiveSheet({
       >
         <button
           type="button"
-          className="fixed inset-0 bg-black/65 backdrop-blur-[2px]"
+          className="fixed inset-0 bg-plum/70"
           aria-label="Close modal"
           onClick={() => onOpenChange(false)}
         />
         <div
           className={cn(
-            "relative z-10 max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-border bg-surface p-5 shadow-2xl",
+            "rw relative z-10 flex max-h-[90dvh] w-full max-w-md flex-col",
             className
           )}
         >
-          <div className="mb-4 flex items-start justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold text-foreground">{title}</h2>
-              {description ? (
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {description}
-                </p>
-              ) : null}
-            </div>
-            <button
-              type="button"
-              onClick={() => onOpenChange(false)}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-elevated text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="Close"
-            >
-              <X className="h-4 w-4" />
-            </button>
+          <TitleBar
+            fileName={resolvedFileName}
+            onClose={() => onOpenChange(false)}
+          />
+          <div className="rw-body overflow-y-auto">
+            <h2 className="font-display text-[13px] leading-relaxed text-pink">
+              {title}
+            </h2>
+            {description ? (
+              <p className="mt-1 mb-4 text-sm text-muted-foreground">
+                {description}
+              </p>
+            ) : (
+              <div className="mb-4" />
+            )}
+            {children}
           </div>
-          {children}
         </div>
       </div>
     );
@@ -95,39 +129,29 @@ export function ResponsiveSheet({
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange}>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px]" />
+        <Drawer.Overlay className="fixed inset-0 z-50 bg-plum/70" />
         <Drawer.Content
           className={cn(
-            "fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-3xl border-t border-border bg-surface outline-none",
+            "rw fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col !rounded-b-none outline-none",
             className
           )}
         >
-          <div className="mx-auto mt-3 mb-2 h-1.5 w-10 shrink-0 rounded-full bg-zinc-700" />
-          <div className="flex items-start justify-between gap-3 px-4 pb-3">
-            <div>
-              <Drawer.Title className="text-base font-semibold text-foreground">
-                {title}
-              </Drawer.Title>
-              {description ? (
-                <Drawer.Description className="mt-0.5 text-xs text-muted-foreground">
-                  {description}
-                </Drawer.Description>
-              ) : (
-                <Drawer.Description className="sr-only">
-                  {title}
-                </Drawer.Description>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={() => onOpenChange(false)}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-elevated text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="Close"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="overflow-y-auto px-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          <TitleBar
+            fileName={resolvedFileName}
+            onClose={() => onOpenChange(false)}
+          />
+          <div className="rw-body overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))]">
+            <Drawer.Title className="font-display text-[12px] leading-relaxed text-pink">
+              {title}
+            </Drawer.Title>
+            {description ? (
+              <Drawer.Description className="mt-1 mb-4 text-sm text-muted-foreground">
+                {description}
+              </Drawer.Description>
+            ) : (
+              <Drawer.Description className="sr-only">{title}</Drawer.Description>
+            )}
+            {description ? null : <div className="mb-3" />}
             {children}
           </div>
         </Drawer.Content>

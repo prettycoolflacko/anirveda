@@ -43,10 +43,10 @@ const EXPENSE_SORT_ORDER = new Map<string, number>([
 ]);
 
 const QUICK_CHIPS = [
-  { label: "+25rb", value: 25_000 },
-  { label: "+50rb", value: 50_000 },
-  { label: "+100rb", value: 100_000 },
-  { label: "+200rb", value: 200_000 },
+  { label: "+25k", value: 25_000 },
+  { label: "+50k", value: 50_000 },
+  { label: "+100k", value: 100_000 },
+  { label: "+200k", value: 200_000 },
 ] as const;
 
 export function QuickAddDrawer({
@@ -183,6 +183,7 @@ export function QuickAddDrawer({
       open={open}
       onOpenChange={setOpen}
       title="Quick Log"
+      fileName="quick_add.exe"
       description="Record an expense or income in seconds."
     >
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -226,7 +227,7 @@ export function QuickAddDrawer({
             placeholder="0"
             value={amountInput}
             onChange={(e) => setAmountInput(formatThousandInput(e.target.value))}
-            className="w-full max-w-[240px] bg-transparent text-center text-4xl font-bold tracking-tight text-foreground tabular-nums outline-none placeholder:text-zinc-600"
+            className="w-44 bg-transparent text-center text-4xl font-bold tracking-tight text-foreground tabular-nums outline-none placeholder:text-zinc-600"
             aria-label="Amount in Rupiah"
           />
           {amount > 0 ? (

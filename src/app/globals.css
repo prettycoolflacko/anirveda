@@ -1,76 +1,145 @@
+/* hallmark v2.0.0 · custom run (user brief) · direction: Y2K desktop-OS, pixel type, starry black windows on a pastel wash · genre: playful */
+/* critique: the memorable thing is the hot-pink-bordered window with an indigo title bar; everything else stays flat, boxy and quiet. */
+/* waive 11: pixel OS-style windows are the user's explicit brief. waive 9: caps tags and caps pixel labels are the user's explicit brief. waive 10: "Tracking: X · Net Surplus: Y" is copy the user specified. */
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f1f5f9;
-  --border-subtle: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-muted: #64748b;
-  --income: #059669;
-  --expense: #dc2626;
-  --warning: #d97706;
-  --booked: #2563eb;
-  --accent-fahrin: #4f46e5;
-  --accent-karmel: #0d9488;
-  --accent-personal: #7c3aed;
-}
-
-.dark {
-  --bg-canvas: #09090b;
-  --bg-surface: #18181b;
-  --bg-elevated: #27272a;
-  --border-subtle: #27272a;
-  --text-primary: #fafafa;
-  --text-muted: #a1a1aa;
-  --income: #34d399;
-  --expense: #f87171;
-  --warning: #fbbf24;
-  --booked: #60a5fa;
-  --accent-fahrin: #818cf8;
-  --accent-karmel: #2dd4bf;
-  --accent-personal: #a78bfa;
+  --ink: #000000;
+  --paper: #ffffff;
+  --plum: #2e1f5e;
+  --grape: #3b2a6b;
+  --pink: #ff3fa4;
+  --cyan: #4fd8f0;
+  --mint: #4ff0a8;
+  --sun: #ffd84f;
+  --lilac: #c79bff;
+  --sky: #7aa2ff;
+  --blush: #ff8ad4;
+  --wash-from: #f5c4f0;
+  --wash-to: #a8d8f0;
+  --panel: #120b2b;
+  --panel-raised: #251a52;
+  --line: #4b3a8c;
+  --dim: #c4bbe8;
+  --zinc-hover: #3a2d6e;
+  --font-display: var(--font-press), "Courier New", monospace;
+  --font-label: var(--font-silk), "Courier New", monospace;
+  --font-body-face: var(--font-pixelify), ui-monospace, monospace;
+  --font-mono-face: var(--font-jb), ui-monospace, monospace;
 }
 
 @theme inline {
-  --color-background: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-elevated: var(--bg-elevated);
-  --color-border: var(--border-subtle);
-  --color-foreground: var(--text-primary);
-  --color-muted-foreground: var(--text-muted);
-  --color-income: var(--income);
-  --color-expense: var(--expense);
-  --color-warning: var(--warning);
-  --color-booked: var(--booked);
-  --color-fahrin: var(--accent-fahrin);
-  --color-karmel: var(--accent-karmel);
-  --color-personal: var(--accent-personal);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-}
+  --color-background: var(--ink);
+  --color-surface: var(--panel);
+  --color-elevated: var(--panel-raised);
+  --color-border: var(--line);
+  --color-foreground: var(--paper);
+  --color-muted-foreground: var(--dim);
+  --color-income: var(--mint);
+  --color-expense: var(--pink);
+  --color-warning: var(--sun);
+  --color-booked: var(--sky);
+  --color-fahrin: var(--cyan);
+  --color-karmel: var(--blush);
+  --color-personal: var(--lilac);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-plum: var(--plum);
+  --color-grape: var(--grape);
+  --color-pink: var(--pink);
+  --color-cyan: var(--cyan);
+  --color-mint: var(--mint);
+  --color-sun: var(--sun);
 
-* {
-  border-color: var(--border-subtle);
+  /* Re-map the stock palette so every legacy utility lands on the Y2K palette. */
+  --color-emerald-400: var(--mint);
+  --color-emerald-500: var(--mint);
+  --color-emerald-950: var(--plum);
+  --color-indigo-400: var(--cyan);
+  --color-indigo-500: var(--cyan);
+  --color-teal-400: var(--blush);
+  --color-teal-500: var(--blush);
+  --color-amber-300: var(--sun);
+  --color-amber-400: var(--sun);
+  --color-amber-500: var(--sun);
+  --color-red-400: var(--pink);
+  --color-red-500: var(--pink);
+  --color-blue-400: var(--sky);
+  --color-blue-500: var(--sky);
+  --color-violet-400: var(--lilac);
+  --color-violet-500: var(--lilac);
+  --color-zinc-50: var(--paper);
+  --color-zinc-100: var(--paper);
+  --color-zinc-300: var(--dim);
+  --color-zinc-500: var(--dim);
+  --color-zinc-600: var(--line);
+  --color-zinc-700: var(--zinc-hover);
+  --color-zinc-900: var(--panel);
+  --color-zinc-950: var(--ink);
+
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+
+  --font-sans: var(--font-body-face);
+  --font-display: var(--font-display);
+  --font-label: var(--font-label);
+  --font-mono: var(--font-mono-face);
 }
 
 html,
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+html {
+  background-color: var(--wash-from);
 }
 
 body {
-  overflow-x: hidden;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 100dvh;
+  font-family: var(--font-body-face);
+  font-size: 16px;
+  color: var(--paper);
+  background-color: var(--wash-from);
+  background-image: linear-gradient(135deg, var(--wash-from), var(--wash-to));
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: none;
 }
 
-/* Smooth numeric alignment for Rupiah & dates */
+* {
+  border-color: var(--line);
+}
+
+button,
+select,
+summary {
+  font-family: var(--font-label);
+}
+
+/* Every Rupiah figure and date: crisp mono with tabular digits. */
 .tabular-nums {
+  font-family: var(--font-mono-face);
   font-variant-numeric: tabular-nums;
 }
 
-/* Hide scrollbars on horizontal filter chips while preserving scroll */
+input,
+textarea,
+select {
+  color-scheme: dark;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-label {
+  font-family: var(--font-label);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -79,10 +148,172 @@ body {
   scrollbar-width: none;
 }
 
-/* Dark/light date input color scheme */
-.dark input[type="date"] {
-  color-scheme: dark;
+/* Focus: always visible, instant. Pastel areas get a dark ring, windows a yellow one. */
+:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 2px;
 }
-input[type="date"] {
-  color-scheme: light;
+.rw :focus-visible,
+.sidebar-shell :focus-visible,
+.topbar-shell :focus-visible,
+.bottom-shell :focus-visible {
+  outline-color: var(--sun);
+}
+
+/* ---------- Retro window ---------- */
+.rw {
+  border: 4px solid var(--pink);
+  border-radius: 6px;
+  background-color: var(--ink);
+  box-shadow: 6px 6px 0 var(--plum);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.rw-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+  background-color: var(--plum);
+  border-bottom: 3px solid var(--pink);
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+.rw-x-hit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.25rem 0;
+  flex-shrink: 0;
+}
+
+.rw-x {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--paper);
+  background-color: var(--grape);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  line-height: 1;
+  color: var(--paper);
+}
+.rw-x-hit:hover .rw-x {
+  background-color: var(--pink);
+}
+
+.rw-body {
+  padding: 1rem;
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(1px 1px at 7% 12%, var(--paper) 99%, transparent),
+    radial-gradient(2px 2px at 23% 61%, var(--paper) 99%, transparent),
+    radial-gradient(1px 1px at 41% 28%, var(--paper) 99%, transparent),
+    radial-gradient(1px 1px at 58% 83%, var(--paper) 99%, transparent),
+    radial-gradient(2px 2px at 72% 17%, var(--paper) 99%, transparent),
+    radial-gradient(1px 1px at 86% 54%, var(--paper) 99%, transparent),
+    radial-gradient(1px 1px at 94% 91%, var(--paper) 99%, transparent),
+    radial-gradient(1px 1px at 33% 95%, var(--paper) 99%, transparent);
+  background-size: 260px 260px;
+}
+
+/* ---------- Pixel pieces ---------- */
+.px-heading {
+  font-family: var(--font-display);
+  text-align: center;
+  line-height: 1.5;
+  color: var(--pink);
+  text-shadow: 2px 2px 0 var(--cyan);
+}
+
+.logo-kosweb {
+  font-family: var(--font-display);
+  color: var(--pink);
+  -webkit-text-stroke: 4px var(--cyan);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--plum);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 2px solid var(--paper);
+  background-color: var(--pink);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--plum);
+  transition: transform 80ms steps(2);
+}
+.px-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--plum);
+}
+.px-btn[disabled] {
+  opacity: 0.5;
+}
+.px-btn-cyan {
+  background-color: var(--cyan);
+}
+.px-btn-mint {
+  background-color: var(--mint);
+}
+.px-btn-sun {
+  background-color: var(--sun);
+}
+
+.px-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.4rem;
+  border: 2px solid currentColor;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.px-bar {
+  height: 1.25rem;
+  border: 2px solid var(--paper);
+  background-color: var(--panel);
+  padding: 2px;
+}
+.px-bar-fill {
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 8px,
+    transparent 8px 10px
+  );
+}
+
+.wash-text {
+  color: var(--plum);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-btn {
+    transition: none;
+  }
+  .px-btn:active {
+    transform: none;
+  }
 }

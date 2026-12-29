@@ -64,6 +64,19 @@ export function formatCompactIDR(amount: number): string {
   return `${sign}${idrIntegerFormatter.format(abs)}`;
 }
 
+/** Short Rupiah label for nav copy: 263000 -> "263k", 1500000 -> "1.5M". */
+export function formatShortK(amount: number): string {
+  const whole = Math.round(amount);
+  if (whole >= 1_000_000) {
+    const millions = Math.round((whole / 1_000_000) * 10) / 10;
+    return `${String(millions)}M`;
+  }
+  if (whole >= 1_000) {
+    return `${String(Math.round(whole / 1_000))}k`;
+  }
+  return String(whole);
+}
+
 export function formatThousandInput(raw: string | number): string {
   const digits = String(raw).replace(/\D/g, "");
   if (!digits) return "";
